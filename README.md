@@ -25,7 +25,7 @@ This repository contains the Lean 4 formalization accompanying the research manu
 
 The repository contains 22 formal theorem declarations and their corresponding proofs. The original solution successfully compiled in Lean 4 with Mathlib.
 
-The formalization covers the algebraic results, supporting analytical estimates and conditional schedule-ordering theorems. Full invariant-domain ODE comparison and end-to-end formalization of the manuscript remain outside the present scope.
+The formalization covers algebraic results, supporting analytical estimates and conditional schedule-ordering theorems. Full invariant-domain ODE comparison and end-to-end formalization of the manuscript remain outside the present scope.
 
 Independent Comparator verification is pending.
 
@@ -58,3 +58,7 @@ OpenAI’s ChatGPT was used to assist with mathematical rechecking, Lean 4 forma
 ## License
 
 Apache License 2.0.
+
+## Palomar Submission
+
+https://submit.palomar-registry.org/
