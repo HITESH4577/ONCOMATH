@@ -1,8 +1,34 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["PalomarTemplate.main_result"],
+  "theorem_names": [
+    "ONCOMATH.bracket_expansion",
+    "ONCOMATH.quadratic_stationary_min",
+    "ONCOMATH.quadratic_concave_min",
+    "ONCOMATH.bernstein_certificate",
+    "ONCOMATH.example_bracket_one",
+    "ONCOMATH.example_bracket_two",
+    "ONCOMATH.example_ordered_bracket",
+    "ONCOMATH.example_negative_cube_witness",
+    "ONCOMATH.example_ordered_face",
+    "ONCOMATH.example_noncommutation",
+    "ONCOMATH.global_schedule_sorting",
+    "ONCOMATH.extinction_product_order",
+    "ONCOMATH.nonnegative_pairing_zero",
+    "ONCOMATH.perturbation_difference",
+    "ONCOMATH.strict_margin_stable",
+    "ONCOMATH.trajectory_gronwall",
+    "ONCOMATH.vector_field_error_bound",
+    "ONCOMATH.two_trajectory_gronwall",
+    "ONCOMATH.two_block_error",
+    "ONCOMATH.field_secant",
+    "ONCOMATH.field_contact_monotone",
+    "ONCOMATH.positive_variation_integral"
+  ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "enable_nanoda": true
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
