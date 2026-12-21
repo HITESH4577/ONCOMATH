@@ -1,107 +1,114 @@
-version: "v0.4"
+version: v0.4
 project:
-  name: "ONCOMATH: algebraic certificates for treatment-order dominance"
-  description: >-
-    A partial formalization of algebraic and analytical results for comparing
-    treatment orders in finite-type branching survival models. It establishes
-    a finite-dimensional quadratic bracket identity, quadratic minimization
-    lemmas, a nonnegative coefficient criterion, and an exact two-type example
-    whose bracket is nonnegative on the ordered region but not on the entire
-    probability cube. It also proves abstract schedule sorting under explicit
-    monotone semigroup and local exchange hypotheses, extinction-product
-    monotonicity, and trajectory perturbation estimates using Gronwall's
-    inequality. The derivation of the local exchange inequality from the ODE
-    and the probabilistic branching interpretation are not formalized.
+  name: 'ONCOMATH: concrete continuous-time treatment-order dominance'
+  description: For two explicit noncommuting cooperative quadratic vector fields, the bracket is nonnegative
+    on the ordered simplex but fails the full-cube sign criterion. The formalization constructs global
+    invariant ODE solution families, derives local exchange from quantitative Euler approximation, and
+    establishes dominance over arbitrary finite schedules with the same total exposures.
   authors:
-    - "Hitesh Singh Anottra"
-  license: "Apache-2.0"
+  - Hitesh Singh Anottra
+  license: Apache-2.0
   responsible_maintainers:
-    - "Hitesh Singh Anottra"
+  - Hitesh Singh Anottra
 classification:
-  arxiv: ["math.DS", "math.PR"]
-  msc2020: ["34C12", "60J80"]
+  arxiv:
+  - math.DS
+  - math.PR
+  msc2020:
+  - 34C12
+  - 60J80
 sources:
-  - title: "Exact Algebraic Certificates for Treatment-Order Dominance in Multitype Branching Processes"
-    authors:
-      - "Hitesh Singh Anottra"
-    type: "manuscript"
-    relationship: "formalizes"
-    note: "ONCOMATH Paper I, version 1.1, unpublished research manuscript (December 2026). Partial formalization; no independent priority claim."
-  - title: "Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems"
-    authors: ["Hal L. Smith"]
-    type: "book"
-    relationship: "background"
-    location: "Mathematical Surveys and Monographs 41, American Mathematical Society, 1995"
+- title: Exact Algebraic Certificates for Treatment-Order Dominance in Multitype Branching Processes
+  authors:
+  - Hitesh Singh Anottra
+  type: manuscript
+  relationship: formalizes
+  note: ONCOMATH Paper I, version 1.1, unpublished research manuscript (December 2026). Partial formalization;
+    no independent priority claim.
+- title: 'Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems'
+  authors:
+  - Hal L. Smith
+  type: book
+  relationship: background
+  location: Mathematical Surveys and Monographs 41, American Mathematical Society, 1995
 related_formalizations: []
 status:
-  scope: >-
-    Solution.lean preserves the 22 theorem declarations in the source reported
-    by the submitter to compile in a Mathlib-enabled Lean web editor. This
-    repository has not yet been built with its pinned Lean toolchain, nor
-    independently checked by Comparator. The bracket is defined via an explicit
-    algebraic Jacobian action rather than a formal Fréchet derivative. The full
-    ODE comparison equivalence, flow existence and invariance, Perron–Frobenius
-    obstruction, polynomial-time algorithm and complexity proof, quadratic
-    Bernstein representation, branching-process semantics, and full
-    end-to-end extinction dominance theorem are not formalized. The sorting
-    theorem assumes the local exchange inequality and monotone semigroup laws.
-    The variation-integral lemma assumes a nonnegative propagator and integral
-    representation. The perturbation estimates have explicit derivative and
-    Lipschitz assumptions. No clinical efficacy is claimed.
+  scope: The submitter reported successful Lean web-editor compilation of the 70-theorem existence extension.
+    Solution.lean retains those declarations and adds one conjunction/existence wrapper for the registry
+    challenge. This revised package requires a fresh pinned-toolchain build and independent Comparator
+    verification. The formalization establishes actual invariant ODE existence and finite-schedule dominance
+    for the concrete two-type example, not the general invariant-domain bracket theorem or full probabilistic
+    branching-process semantics. No clinical claims are made.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
 automation:
   methods:
-    - method: "agent"
-      models: ["OpenAI ChatGPT"]
-      framework: "ChatGPT"
-      tool_setup: "ChatGPT generated Lean statements and proof scripts using Mathlib tactics; submitter ran and reported Lean web editor diagnostics, which guided iterative corrections."
-      cost:
-        wall_time: "Not tracked"
-        spend_usd: "Subscription-based; incremental cost not tracked"
-        hardware: "ChatGPT and browser-based Lean editor"
-      prompting_notes: "Formalize manuscript algebra and analytical lemmas, fix compilation errors, preserve verified statements and disclose unproved analytical links."
-  spend_usd: "Not tracked"
-  notes: "AI generated mathematical derivations and formal proof code; the submitter directed the project and ran the source in the Lean web editor. No claim of autonomous or independent human proof audit."
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    framework: ChatGPT
+    tool_setup: ChatGPT generated Lean statements and proof scripts using Mathlib tactics; submitter ran
+      and reported Lean web editor diagnostics, which guided iterative corrections.
+    cost:
+      wall_time: Not tracked
+      spend_usd: Subscription-based; incremental cost not tracked
+      hardware: ChatGPT and browser-based Lean editor
+    prompting_notes: Address Palomar review by deriving exact small-step Euler exchange, quantitative
+      convergence, globally Lipschitz extension, invariant ODE existence and unconditional schedule dominance.
+      User tested iterative Lean scripts and supplied errors.
+  spend_usd: Not tracked
+  notes: AI generated mathematical derivations and formal proof code; the submitter directed the project
+    and ran the source in the Lean web editor. No claim of autonomous or independent human proof audit.
 fidelity:
-  divergences: >-
-    Partial scope only: algebraic bracket rather than a proved derivative
-    identity, sign certificate rather than the full Bernstein representation,
-    finite-schedule sorting conditional on local exchange, and general
-    Gronwall bounds rather than a complete branching-flow construction.
-    The weighted pairing lemma is not the entire strongly connected
-    commutator obstruction. See status.scope and README.md.
+  divergences: The selected concrete ODE example is formalized including existence, invariance, local
+    exchange and finite-schedule dominance. General bracket-to-flow theory, full Bernstein and SCC obstruction
+    results, algorithm complexity and branching-process probability semantics remain outside the selected
+    scope.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers: []
-  notes: "Submitter reported successful web-editor compilation of Solution.lean. Earlier AI-generated manuscript critiques informed the project. No independent human review or Palomar verification has been established."
+  notes: The previous Palomar submission passed mechanical verification but its automated review requested
+    the concrete local exchange and finite-schedule dominance theorems. This revision adds those results
+    and the invariant ODE existence proof. Submitter reports compilation of the 70-theorem baseline; independent
+    verification of the new wrapper and package is pending.
 alignment:
-  namespace: "ONCOMATH"
+  namespace: ONCOMATH
   statements:
-    - source: "Paper I: bracket expansion and scalar quadratic minimization (Theorem 2)"
-      lean: "ONCOMATH.bracket_expansion"
-      module: "Solution"
-      status: "partial"
-      note: "Algebraic identity only; no algorithm complexity or derivative semantics."
-    - source: "Paper I: restricted bracket certificate (Theorem 6)"
-      lean: "ONCOMATH.bernstein_certificate"
-      module: "Solution"
-      status: "partial"
-      note: "Nonnegative weighted quadratic form; representation identity and flow implication not proved."
-    - source: "Paper I: exact two-type example"
-      lean: "ONCOMATH.example_ordered_bracket"
-      module: "Solution"
-      status: "partial"
-      note: "Exact polynomial sign and accompanying counter-witness and tangency lemmas; no flow invariance proof."
-    - source: "Paper I: sorting corollary"
-      lean: "ONCOMATH.global_schedule_sorting"
-      module: "Solution"
-      status: "partial"
-      note: "Abstract finite-list sorting with local exchange assumed."
-    - source: "Paper I: finite-duration stability (Theorem 7)"
-      lean: "ONCOMATH.two_trajectory_gronwall"
-      module: "Solution"
-      status: "partial"
-      note: "Trajectory estimate from derivative and field bounds; no construction of the ODE flows."
-acknowledgements: "Lean and Mathlib contributors; OpenAI ChatGPT for mathematical reasoning, formalization and drafting assistance."
+  - source: 'Paper I: exact two-type ordered-domain example and finite-schedule consequence'
+    lean: ONCOMATH.example_ordered_bracket
+    module: Solution
+    status: partial
+    note: Bracket positivity on x ≤ y.
+  - source: 'Paper I: exact two-type ordered-domain example and finite-schedule consequence'
+    lean: ONCOMATH.example_negative_cube_witness
+    module: Solution
+    status: partial
+    note: Explicit full-cube sign failure.
+  - source: 'Paper I: exact two-type ordered-domain example and finite-schedule consequence'
+    lean: ONCOMATH.example_noncommutation
+    module: Solution
+    status: partial
+    note: Nonzero commutator entry.
+  - source: 'Paper I: exact two-type ordered-domain example and finite-schedule consequence'
+    lean: ONCOMATH.example_invariant_solution_exists
+    module: Solution
+    status: partial
+    note: Global forward solutions remain in the ordered simplex.
+  - source: 'Paper I: exact two-type ordered-domain example and finite-schedule consequence'
+    lean: ONCOMATH.example_continuous_exchange
+    module: Solution
+    status: partial
+    note: Exchange for any invariant families of actual ODE trajectories.
+  - source: 'Paper I: exact two-type ordered-domain example and finite-schedule consequence'
+    lean: ONCOMATH.example_continuous_schedule_from_ode
+    module: Solution
+    status: partial
+    note: Dominance for any finite schedule; semigroup and monotonicity derived from ODE.
+  - source: 'Paper I: exact two-type ordered-domain example and finite-schedule consequence'
+    lean: ONCOMATH.example_exists_dominant_flows
+    module: Solution
+    status: partial
+    note: Unconditional existence of invariant families satisfying both dominance conclusions.
+acknowledgements: Lean and Mathlib contributors; OpenAI ChatGPT for mathematical reasoning, formalization
+  and drafting assistance.
