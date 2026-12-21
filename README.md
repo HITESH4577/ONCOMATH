@@ -1,4 +1,5 @@
 # ONCOMATH
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-21-000080.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000080)
 
 ## Exact Algebraic Certificates for Treatment-Order Dominance in Multitype Branching Processes
 
@@ -38,11 +39,24 @@ in componentwise order. Moreover, among all finite schedules of the same total e
 
 The final declaration explicitly asserts the existence of actual invariant treatment families satisfying both exchange and finite-schedule dominance, without additional assumptions. The focused Challenge lists seven research statements, including the counterexample to full-cube positivity.
 
-## Verification
+## Independent Verification
+- **Verified commit:** `e5a331038ca731c1b78768f633a3a48a8b26b964`
 
-The 70-theorem existence extension was reported by the author to compile in the Lean web editor. Solution.lean retains these proofs and adds one wrapper theorem. A fresh build and independent Comparator audit of the revised repository are pending. The Challenge contains intentional proof placeholders; the Solution contains none.
+ONCOMATH was independently verified and registered in the Palomar Registry on 21 December 2026.
 
-The general theorem for arbitrary vector fields, full manuscript, and stochastic branching-process semantics are not claimed to be completely formalized. This is theoretical mathematical research, not clinical evidence or treatment advice.
+All seven selected mathematical declarations passed Comparator verification and were successfully checked by Lean's kernel and the independent con-ron and nanoda kernels.
+
+- **Registry ID:** PALOMAR-2026-12-21-000080 v1
+- **Lean version:** v4.37.1
+- **Permitted axioms:** propext, Quot.sound, Classical.choice
+- **Statement dependencies:** Mathlib only
+- **Automated editorial review:** No blocking problems identified
+
+[Official Palomar Registry Record](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000080&version=1)
+
+Before submission, the formalization was checked using the Lean web editor and GitHub CI. Independent verification was subsequently completed by Palomar.
+
+The registration establishes formal mathematical correctness of the selected statements, rather than clinical efficacy, human peer review or independent confirmation of novelty.
 
 ## Environment and submission
 
